@@ -9,6 +9,14 @@ android {
         versionCode 10202
         versionName "0.1.2.2-stable"
     }
+    signingConfigs {
+        debug {
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
     sourceSets { main { jniLibs.srcDirs = ['src/main/jniLibs']; assets.srcDirs = ['src/main/assets'] } }
     packagingOptions { jniLibs { useLegacyPackaging = true } }
     buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }

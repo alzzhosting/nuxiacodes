@@ -1,0 +1,21 @@
+import { ScrollView } from "std-widgets.slint";
+export component AppWindow inherits Window {
+    title: "NuxiaCode";
+    background: #1e1e1e;
+    preferred-width: 800px;
+    preferred-height: 420px;
+    in-out property <bool> sidebar-visible: true;
+    in-out property <string> status-message: "Ready";
+    in-out property <string> active-language: "node";
+    callback set-language(string);
+    callback run-active();
+    callback open-folder();
+    callback open-file();
+    callback open-recent();
+    HorizontalLayout {
+        Rectangle { width: 44px; background: #333333; VerticalLayout { Text { text: "☰"; color: #cccccc; font-size: 18px; horizontal-alignment: center; } Text { text: "❐"; color: #ffffff; font-size: 18px; horizontal-alignment: center; } } }
+        if root.sidebar-visible : Rectangle { width: 180px; background: #252526; VerticalLayout { padding: 12px; spacing: 8px; Text { text: "EXPLORER"; color: #bbbbbb; font-size: 11px; } Text { text: "NO FOLDER OPENED"; color: #e7e7e7; font-size: 11px; } Rectangle { height: 30px; background: #007acc; border-radius: 3px; Text { text: "Open Folder"; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; } TouchArea { clicked => { root.open-folder(); } } } Rectangle { height: 30px; background: #007acc; border-radius: 3px; Text { text: "Open Recent"; color: #ffffff; horizontal-alignment: center; vertical-alignment: center; } TouchArea { clicked => { root.open-recent(); } } } } }
+        Rectangle { horizontal-stretch: 1; background: #1e1e1e; VerticalLayout { Rectangle { height: 36px; background: #252526; HorizontalLayout { padding: 8px; spacing: 8px; Text { text: "Welcome"; color: #ffffff; font-size: 13px; vertical-alignment: center; } Rectangle { horizontal-stretch: 1; } Text { text: "▶ Run"; color: #ffffff; font-size: 12px; background: #16825d; padding: 4px; vertical-alignment: center; } TouchArea { clicked => { root.run-active(); } } } } ScrollView { vertical-stretch: 1; VerticalLayout { padding: 20px; spacing: 12px; Text { text: "Start"; color: #cccccc; font-size: 22px; } Text { text: "Open Folder..."; color: #007acc; font-size: 15px; } TouchArea { clicked => { root.open-folder(); } } Text { text: "Open File..."; color: #007acc; font-size: 15px; } TouchArea { clicked => { root.open-file(); } } } } } }
+    }
+    Rectangle { height: 22px; background: #007acc; HorizontalLayout { padding: 4px; Text { text: "Ready"; color: #ffffff; font-size: 11px; vertical-alignment: center; } Rectangle { horizontal-stretch: 1; } Text { text: root.status-message; color: #ffffff; font-size: 11px; vertical-alignment: center; } } }
+}

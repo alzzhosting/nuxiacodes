@@ -1,0 +1,16 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'com.nuxiacode'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.nuxiacode"
+        minSdk 24
+        targetSdk 34
+        versionCode 10202
+        versionName "0.1.2.2-stable"
+    }
+    sourceSets { main { jniLibs.srcDirs = ['src/main/jniLibs']; assets.srcDirs = ['src/main/assets'] } }
+    packagingOptions { jniLibs { useLegacyPackaging = true } }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

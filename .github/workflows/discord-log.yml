@@ -1,0 +1,35 @@
+name: Discord Commit Log
+on:
+  push:
+    branches: [main]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kirim log commit ke Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          AUTHOR: ${{ github.actor }}
+          BRANCH: ${{ github.ref_name }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          [ -z "$WEBHOOK" ] && echo "DISCORD_WEBHOOK belum diisi" && exit 0
+          DATE=$(TZ=Asia/Jakarta date +"%b %d, %Y")
+          TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          QUOTED=$(printf '%s' "$MESSAGE" | sed 's/^/> /')
+          DESC=$(printf '**Author:** `%s`\n**Branch:** %s\n**Date:** %s\n\n%s' "$AUTHOR" "$BRANCH" "$DATE" "$QUOTED")
+          PAYLOAD=$(jq -n \
+            --arg desc "$DESC" \
+            --arg ts "$TS" \
+            '{
+              username: "Nuxia-Logs",
+              embeds: [{
+                title: "NUXIACODE | NUXIA",
+                url: "https://github.com/${{ github.repository }}/commit/${{ github.sha }}",
+                description: $desc,
+                color: 3900150,
+                footer: { text: "Nuxia-Logs | development-team" },
+                timestamp: $ts
+              }]
+            }')
+          curl -fsS -H "Content-Type: application/json" -d "$PAYLOAD" "$WEBHOOK"

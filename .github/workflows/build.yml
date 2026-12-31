@@ -47,6 +47,14 @@ jobs:
         run: gradle wrapper --gradle-version 8.5
       - name: Build APK
         run: ./gradlew assembleRelease --no-daemon
+      - name: Diagnosa APK
+        run: |
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          ls -l "$APK"
+          BT=$ANDROID_HOME/build-tools/34.0.0
+          $BT/apksigner verify --verbose --print-certs "$APK" || true
+          $BT/aapt dump badging "$APK" | head -20 || true
+          unzip -l "$APK" | sort -k1 -n -r | head -15
       - name: Rename APK
         run: |
           mkdir -p dist

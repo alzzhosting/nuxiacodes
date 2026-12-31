@@ -8,7 +8,7 @@ crate-type = ["cdylib"]
 name = "nuxiacode"
 
 [dependencies]
-slint = { version = "1.7", default-features = false, features = ["compat-1.2","renderer-software","backend-android-activity-05"] }
+slint = { version = "=1.7.2", default-features = false, features = ["compat-1-2", "renderer-software", "backend-android-activity-05"] }
 android-activity = "0.5"
 android_logger = "0.13"
 log = "0.4"
@@ -16,7 +16,7 @@ jni = "0.21"
 ndk = "0.8"
 
 [build-dependencies]
-slint-build = "1.7"
+slint-build = "=1.7.2"
 
 [profile.release]
 opt-level = "z"

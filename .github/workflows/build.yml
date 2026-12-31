@@ -2,6 +2,8 @@ name: Build NuxiaCode APK
 on: [push, workflow_dispatch]
 env:
   APP_VERSION: "0.1.2.2-stable"
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,3 +46,23 @@ jobs:
         with:
           name: NuxiaCode-${{ env.APP_VERSION }}
           path: dist/*.apk
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NuxiaCode-${{ env.APP_VERSION }}
+          path: dist
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION }}-build${{ github.run_number }}
+          name: NuxiaCode ${{ env.APP_VERSION }} (build ${{ github.run_number }})
+          body: |
+            ${{ github.event.head_commit.message }}
+
+            Commit: ${{ github.sha }}
+          files: dist/*.apk
